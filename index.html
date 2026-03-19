@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"/>
+  <title>IPL Cricket Blitz 🏏</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&family=Barlow+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ═══════════════ START / TEAM SELECT ═══════════════ -->
+<div id="screen-start" class="screen active">
+  <div class="start-bg"></div>
+  <div class="start-content">
+    <div class="title-block">
+      <div class="title-icon">🏏</div>
+      <h1 class="main-title">IPL CRICKET<br><span>BLITZ</span></h1>
+      <p class="tagline">Fast. Fierce. Twenty20.</p>
+    </div>
+
+    <div class="team-selector">
+      <div class="ts-col">
+        <label>BATTING TEAM</label>
+        <div id="batting-teams" class="team-grid"></div>
+      </div>
+      <div class="ts-vs">VS</div>
+      <div class="ts-col">
+        <label>BOWLING TEAM</label>
+        <div id="bowling-teams" class="team-grid"></div>
+      </div>
+    </div>
+
+    <div id="lb-block" class="lb-block">
+      <h3>🏆 HALL OF FAME</h3>
+      <ol id="lb-list"></ol>
+    </div>
+
+    <button id="btn-start" class="btn-gold" disabled>SELECT BOTH TEAMS TO PLAY</button>
+  </div>
+</div>
+
+<!-- ═══════════════ TOSS SCREEN ═══════════════ -->
+<div id="screen-toss" class="screen">
+  <div class="toss-content">
+    <div class="coin" id="coin">
+      <div class="coin-face front">H</div>
+      <div class="coin-face back">T</div>
+    </div>
+    <h2 id="toss-title" class="toss-title">TOSS TIME!</h2>
+    <p id="toss-result" class="toss-result"></p>
+    <div id="toss-choice" class="toss-choice hidden">
+      <p id="toss-winner-text"></p>
+      <button id="btn-bat" class="btn-toss">🏏 BAT FIRST</button>
+      <button id="btn-bowl" class="btn-toss btn-toss-alt">🎳 BOWL FIRST</button>
+    </div>
+    <button id="btn-flip" class="btn-gold">FLIP COIN</button>
+  </div>
+</div>
+
+<!-- ═══════════════ GAME SCREEN ═══════════════ -->
+<div id="screen-game" class="screen">
+
+  <!-- TOP SCOREBOARD -->
+  <div id="scoreboard" class="scoreboard">
+    <div class="sb-team">
+      <span id="sb-bat-abbr" class="sb-abbr"></span>
+      <div class="sb-details">
+        <span id="sb-score" class="sb-score">0/0</span>
+        <span id="sb-overs" class="sb-overs">0.0 OV</span>
+      </div>
+    </div>
+    <div class="sb-center">
+      <span id="sb-rr" class="sb-rr">RR 0.00</span>
+      <span class="sb-mode-badge">BATTING MODE</span>
+    </div>
+    <div class="sb-team sb-right">
+      <div class="sb-details">
+        <span id="sb-bowl-abbr" class="sb-abbr"></span>
+        <span id="sb-target" class="sb-target"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CANVAS -->
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- BOTTOM HUD -->
+  <div id="bottom-hud" class="bottom-hud">
+    <div class="player-strip">
+      <div class="ps-item">
+        <span class="ps-label">STRIKER</span>
+        <span id="ps-striker" class="ps-name">—</span>
+        <span id="ps-striker-score" class="ps-score">0(0)</span>
+      </div>
+      <div class="ps-divider"></div>
+      <div class="ps-item">
+        <span class="ps-label">NON-STRIKER</span>
+        <span id="ps-nonstriker" class="ps-name">—</span>
+        <span id="ps-nonstriker-score" class="ps-score">0(0)</span>
+      </div>
+      <div class="ps-divider"></div>
+      <div class="ps-item">
+        <span class="ps-label">BOWLER</span>
+        <span id="ps-bowler" class="ps-name">—</span>
+        <span id="ps-bowler-stats" class="ps-score">0-0(0)</span>
+      </div>
+    </div>
+
+    <div id="commentary-box" class="commentary-box">
+      <span class="comm-label">💬</span>
+      <span id="commentary-text" class="comm-text">Welcome to IPL Cricket Blitz!</span>
+    </div>
+
+    <div class="controls-row">
+      <button id="btn-left"  class="shot-btn" ontouchstart="handleBtnLeft(true)" ontouchend="handleBtnLeft(false)">◀ LEFT</button>
+      <button id="btn-shot"  class="shot-btn shot-main" ontouchstart="handleBtnShot()">🏏 SHOT</button>
+      <button id="btn-right" class="shot-btn" ontouchstart="handleBtnRight(true)" ontouchend="handleBtnRight(false)">RIGHT ▶</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ MATCH SUMMARY ═══════════════ -->
+<div id="screen-summary" class="screen">
+  <div class="summary-content">
+    <h2 id="sum-title" class="sum-title">MATCH OVER</h2>
+    <div id="sum-winner" class="sum-winner"></div>
+    <div class="sum-stats" id="sum-stats"></div>
+    <div class="sum-scorecard" id="sum-scorecard"></div>
+    <button id="btn-play-again" class="btn-gold">▶ PLAY AGAIN</button>
+    <button id="btn-menu" class="btn-secondary">⌂ MAIN MENU</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
